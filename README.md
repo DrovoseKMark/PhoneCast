@@ -8,7 +8,7 @@
 
 - **Android:** `PhoneCast-Android.apk`
 - **Windows (portable, без установки):** `PhoneCast-Windows-1.0.0-portable.exe`
-- **Windows (установщик):** `PhoneCast-Windows-1.0.0-nsis.exe`
+- **Windows (установщик):** `PhoneCast-Windows-1.0.0-setup.exe`
 
 ## Как пользоваться
 

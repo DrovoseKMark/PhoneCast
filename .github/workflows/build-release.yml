@@ -96,7 +96,7 @@ jobs:
             ### Скачать PhoneCast
             - **Android:** `PhoneCast-Android.apk`
             - **Windows (без установки):** `PhoneCast-Windows-1.0.0-portable.exe`
-            - **Windows (установщик):** `PhoneCast-Windows-1.0.0-nsis.exe`
+            - **Windows (установщик):** `PhoneCast-Windows-1.0.0-setup.exe`
 
             Подключите телефон к ноутбуку по USB-кабелю, откройте PhoneCast на Windows и Android, отсканируйте QR-код — и экран телефона появится на ноутбуке.
           files: release-assets/*

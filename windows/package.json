@@ -2,6 +2,7 @@
   "name": "phonecast-windows",
   "version": "1.0.0",
   "description": "PhoneCast — трансляция экрана Android на Windows по USB-кабелю и QR-коду",
+  "author": "PhoneCast",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -39,10 +40,13 @@
           "target": "nsis",
           "arch": ["x64"]
         }
-      ],
-      "artifactName": "PhoneCast-Windows-${version}-${target}.${ext}"
+      ]
+    },
+    "portable": {
+      "artifactName": "PhoneCast-Windows-${version}-portable.${ext}"
     },
     "nsis": {
+      "artifactName": "PhoneCast-Windows-${version}-setup.${ext}",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true
