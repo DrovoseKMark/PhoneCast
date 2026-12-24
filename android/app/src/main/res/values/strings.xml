@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">PhoneCast</string>
+    <string name="scan_qr">Сканировать QR-код</string>
+    <string name="stop_stream">Остановить трансляцию</string>
+    <string name="connect_manual">Подключиться вручную</string>
+</resources>

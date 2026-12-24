@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhoneCast</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">PC</div>
+        <div>
+          <div class="brand-name">PhoneCast</div>
+          <div class="brand-sub" id="statusText">Ожидание подключения...</div>
+        </div>
+      </div>
+
+      <div class="badges">
+        <span class="badge" id="usbBadge">USB: не обнаружен</span>
+        <span class="badge badge-accent hidden" id="modeBadge">LAN</span>
+        <span class="badge hidden" id="fpsBadge">0 FPS</span>
+        <span class="badge hidden" id="resBadge">0×0</span>
+        <span class="badge hidden" id="pingBadge">— мс</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Pairing Screen -->
+      <section class="pairing-view" id="pairingView">
+        <div class="pairing-card">
+          <div class="qr-column">
+            <div class="qr-frame">
+              <img id="qrImage" alt="QR-код для подключения" />
+            </div>
+            <div class="code-row">
+              <span class="code-label">Код:</span>
+              <span class="code-value" id="pairCode">------</span>
+            </div>
+            <button class="btn btn-secondary" id="refreshQrBtn">Обновить QR-код</button>
+          </div>
+
+          <div class="info-column">
+            <h1>Трансляция экрана Android</h1>
+            <p class="lead">
+              Подключите телефон к ноутбуку по USB-кабелю и отсканируйте QR-код в приложении <strong>PhoneCast</strong> на Android.
+            </p>
+
+            <ol class="steps">
+              <li>
+                <strong>Подключите кабель USB</strong>
+                <span>Если включена «Отладка по USB», PhoneCast автоматически поднимет быстрый USB-туннель без Wi-Fi.</span>
+              </li>
+              <li>
+                <strong>Или включите USB-модем / один Wi-Fi</strong>
+                <span>Подойдёт любая прямая связь между телефоном и ноутбуком.</span>
+              </li>
+              <li>
+                <strong>Сканируйте QR-код</strong>
+                <span>В приложении на телефоне нажмите «Сканировать QR-код» и разрешите захват экрана.</span>
+              </li>
+            </ol>
+
+            <div class="net-box">
+              <div class="net-title">Адреса ноутбука (для ручного ввода):</div>
+              <div class="net-list" id="addressList">Загрузка...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Stream Screen -->
+      <section class="stream-view hidden" id="streamView">
+        <div class="canvas-stage">
+          <canvas id="screenCanvas"></canvas>
+          <div class="waiting-frame" id="waitingFrame">
+            <div class="spinner"></div>
+            <div>Устройство подключено. Ожидание первого кадра...</div>
+          </div>
+        </div>
+
+        <footer class="toolbar">
+          <div class="toolbar-group">
+            <span class="device-label" id="deviceName">Android</span>
+            <label class="control">
+              Качество
+              <select id="qualitySelect">
+                <option value="1080:82">HD 1080p</option>
+                <option value="960:74" selected>Баланс 960p</option>
+                <option value="720:62">Быстро 720p</option>
+              </select>
+            </label>
+            <label class="control">
+              FPS
+              <select id="fpsSelect">
+                <option value="15">15</option>
+                <option value="30" selected>30</option>
+                <option value="60">60</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="toolbar-group">
+            <button class="btn btn-secondary" id="rotateBtn" title="Повернуть экран на 90°">Повернуть</button>
+            <button class="btn btn-secondary" id="screenshotBtn">Скриншот</button>
+            <button class="btn btn-secondary" id="fullscreenBtn">Полный экран</button>
+            <button class="btn btn-danger" id="disconnectBtn">Отключить</button>
+          </div>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
